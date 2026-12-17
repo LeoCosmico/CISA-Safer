@@ -2,8 +2,10 @@
 from core.http_client import request
 from core.jwt_utils import alg_none, tamper_claim
 
-DEFAULT_ENDPOINT = "/identity/api/v2/user/dashboard"   # crAPI: requiere JWT
-
+#  API2:2023 Broken Authenticaciton
+#  Un usuario regular no debería burlar la seguridad.
+#  Requiere que exista un usuario con token de sesión.
+DEFAULT_ENDPOINT = "/identity/api/v2/user/dashboard"   # requiere JWT
 
 def _auth(token):
     return {"Authorization": f"Bearer {token}"} if token else {}

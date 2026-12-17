@@ -2,17 +2,11 @@
 import json
 from core.http_client import request
 
-# ═══════════════════════════════════════════════════════════════════
-#  API5:2023 — Broken Function Level Authorization (BFLA)
-#
-#  El namespace /workshop/api/mechanic/* pertenece al rol ROLE_MECHANIC.
-#  Un usuario regular (ROLE_USER) no debería poder invocar sus funciones.
-#  Si recibe 2xx con token ROLE_USER → BFLA confirmado.
-#
-#  Requiere que exista un reporte creado por la víctima (yanfri342).
-#  El report_id se obtiene al crear el reporte desde la app (Contact Mechanic).
-# ═══════════════════════════════════════════════════════════════════
-DEFAULT_ENDPOINT = "/workshop/api/mechanic/mechanic_report?report_id=6" #Nota: Aqui tienen que cambiar el ID segun su usuario (Proc. F12)
+#  API5:2023 Broken Function Level Authorization (BFLA)
+#  Un usuario regular no debería poder invocar sus funciones.
+#  Requiere que exista un reporte creado por la víctima.
+#  El report_id se obtiene al crear el reporte desde la app.
+DEFAULT_ENDPOINT = "/workshop/api/mechanic/mechanic_report?report_id=6"
 METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"]
 
 

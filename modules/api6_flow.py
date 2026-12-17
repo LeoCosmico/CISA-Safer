@@ -3,13 +3,13 @@ import json
 import time
 from core.http_client import request
 
-# Flujo sensible: solicitud de recuperación de contraseña (envío de correo).
-# Si un atacante puede automatizarlo N veces sin rate-limit → API6:2023.
-# Máximo ético: 10 peticiones secuenciales (no configurable).
+# API6:2023 Acceso sin restricciones al flujo de negocio.
+# Solicitud de recuperación de contraseña.
+# Límite: 10 peticiones secuenciales (no configurable).
 DEFAULT_ENDPOINT = "/identity/api/auth/forget-password"
 MAX_REQUESTS = 10
 
-# Email de la víctima registrada o usuario 2 en crAPI (ajústenlo si usan otro)
+# Email de la víctima registrada
 DEFAULT_EMAIL = "yanfri342@gmail.com"
 
 
@@ -35,10 +35,10 @@ def run(target: str, token: str, endpoint: str | None = None) -> list[dict]:
         print(f"  [{i:02d}/{MAX_REQUESTS}] status={r['status']} t={elapsed}s")
         time.sleep(0.2)
 
-    # ── Heurística API6: ausencia de rate-limit ──
+    #ausencia de rate-limit
     statuses = [a["status"] for a in attempts]
-    rate_limited = any(s == 429 for s in statuses)  # Too Many Requests
-    blocked = any(s == 403 for s in statuses)        # Forbidden
+    rate_limited = any(s == 429 for s in statuses)
+    blocked = any(s == 403 for s in statuses)
     successes = sum(1 for a in attempts if a["success"])
 
     vulnerable = (successes == MAX_REQUESTS) and not rate_limited and not blocked
